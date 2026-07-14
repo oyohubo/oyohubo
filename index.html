@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TaktWerk ist ein mobiles Geschicklichkeitsspiel über Rhythmus, Reaktion und präzise Bewegungen.">
+<title>TaktWerk — Mobiles Geschicklichkeitsspiel</title>
+<style>
+:root{
+  --black:#0b0b0d;
+  --graphite:#191b21;
+  --red:#d71920;
+  --gold:#ffcc19;
+  --cream:#fff7df;
+  --white:#ffffff;
+  --text:#17191f;
+  --muted:#666d7b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--text)}
+a{color:inherit}
+.header{
+  background:var(--black);
+  color:#fff;
+  border-bottom:7px solid var(--gold);
+}
+.header-inner{
+  max-width:1200px;
+  margin:auto;
+  padding:19px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  flex-wrap:wrap;
+}
+.logo{font-size:29px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--gold)}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.nav a{
+  text-decoration:none;
+  color:#fff;
+  font-weight:800;
+  font-size:14px;
+  padding:10px 14px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.16);
+}
+.hero{
+  padding:70px max(22px,calc((100% - 1200px)/2));
+  min-height:660px;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:48px;
+  align-items:center;
+  color:#fff;
+  background:
+    radial-gradient(circle at 13% 16%,rgba(255,204,25,.24),transparent 25%),
+    radial-gradient(circle at 85% 22%,rgba(215,25,32,.32),transparent 29%),
+    linear-gradient(135deg,#08080a 0%,#1a1b20 50%,#550b10 100%);
+  overflow:hidden;
+}
+.eyebrow,.label{
+  margin:0 0 14px;
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  font-size:12px;
+  font-weight:900;
+}
+h1{
+  margin:0 0 22px;
+  font-size:clamp(58px,9vw,112px);
+  line-height:.84;
+  letter-spacing:-5px;
+}
+h1 span{
+  color:var(--red);
+  text-shadow:4px 4px 0 var(--gold);
+}
+.hero-copy{
+  max-width:680px;
+  font-size:21px;
+  line-height:1.65;
+  color:#e9ebf0;
+}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{
+  display:inline-block;
+  text-decoration:none;
+  font-weight:900;
+  padding:18px 28px;
+  border-radius:15px;
+  background:var(--gold);
+  color:#151100;
+  box-shadow:8px 8px 0 var(--red);
+}
+.btn.alt{
+  background:transparent;
+  color:#fff;
+  border:2px solid var(--gold);
+  box-shadow:none;
+}
+.device{
+  min-height:520px;
+  padding:22px;
+  border-radius:44px;
+  background:#26282e;
+  border:3px solid var(--gold);
+  box-shadow:0 34px 90px rgba(0,0,0,.5);
+  transform:rotate(2deg);
+}
+.screen{
+  min-height:470px;
+  position:relative;
+  overflow:hidden;
+  border-radius:30px;
+  background:linear-gradient(180deg,#6ab7f5 0 42%,#e69b45 42% 56%,#30343d 56%);
+}
+.sun{
+  position:absolute;
+  top:30px;
+  right:32px;
+  width:94px;
+  height:94px;
+  border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 38px rgba(255,204,25,.7);
+}
+.lane{
+  position:absolute;
+  left:50%;
+  top:42%;
+  bottom:0;
+  width:124px;
+  transform:translateX(-50%);
+  background:#272a31;
+}
+.lane:before{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:0;
+  bottom:0;
+  width:18px;
+  transform:translateX(-50%);
+  background:repeating-linear-gradient(to bottom,#fff 0 34px,transparent 34px 68px);
+}
+.player{
+  position:absolute;
+  left:50%;
+  top:56%;
+  transform:translate(-50%,-50%);
+  font-size:108px;
+  filter:drop-shadow(0 14px 10px rgba(0,0,0,.34));
+}
+.hud{
+  position:absolute;
+  left:20px;
+  right:20px;
+  bottom:18px;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+}
+.hud span{
+  background:rgba(0,0,0,.72);
+  color:var(--gold);
+  padding:10px 13px;
+  border-radius:12px;
+  font-weight:900;
+}
+.section{padding:82px max(22px,calc((100% - 1180px)/2))}
+.white{background:#fff}
+.soft{background:#f2ead5}
+.dark{background:#121318;color:#fff}
+.red{background:#a9141a;color:#fff}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+h2{margin:0 0 20px;font-size:clamp(34px,5vw,62px);line-height:1;letter-spacing:-2px}
+p{margin:0;font-size:17px;line-height:1.75}
+.visual{
+  min-height:330px;
+  border-radius:34px;
+  display:grid;
+  place-items:center;
+  font-size:108px;
+  background:linear-gradient(135deg,var(--gold),var(--red),var(--black));
+  box-shadow:0 24px 60px rgba(0,0,0,.2);
+}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin-top:34px;
+}
+.card{
+  background:#fff;
+  color:var(--text);
+  border-radius:26px;
+  padding:26px;
+  box-shadow:0 14px 34px rgba(0,0,0,.1);
+  border-top:8px solid var(--red);
+}
+.card span{font-size:40px}
+.card h3{font-size:22px;margin:14px 0 10px}
+.steps{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-top:30px;
+}
+.step{
+  padding:24px;
+  border-radius:24px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16);
+}
+.step b{display:block;color:var(--gold);font-size:34px;margin-bottom:10px}
+.info-list{display:grid;gap:16px;margin-top:28px}
+.info{
+  background:#fff;
+  border-radius:22px;
+  padding:22px;
+  border-left:8px solid var(--red);
+  box-shadow:0 12px 30px rgba(0,0,0,.07);
+}
+.legal-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin-top:30px;
+}
+.legal{
+  background:#fff;
+  border-radius:24px;
+  padding:26px;
+  box-shadow:0 12px 30px rgba(0,0,0,.08);
+}
+.footer{
+  background:#08080a;
+  color:#e6e7eb;
+  text-align:center;
+  padding:38px 20px;
+  border-top:8px solid var(--gold);
+}
+.footer a{color:var(--gold);text-decoration:none;font-weight:800;margin:0 8px}
+
+/* Alters-Popup */
+.age-overlay{
+  position:fixed;
+  inset:0;
+  z-index:2147483647;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  cursor:pointer;
+  overflow:auto;
+  background:
+    radial-gradient(circle at 17% 18%,rgba(255,204,25,.28),transparent 28%),
+    radial-gradient(circle at 84% 24%,rgba(215,25,32,.38),transparent 30%),
+    linear-gradient(135deg,#08080a 0%,#24262d 50%,#650c12 100%);
+}
+.age-overlay:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 18px,transparent 18px 36px);
+}
+.age-card{
+  position:relative;
+  width:min(475px,100%);
+  padding:46px 29px 32px;
+  text-align:center;
+  color:var(--text);
+  background:rgba(255,249,232,.98);
+  border:4px solid var(--gold);
+  border-radius:36px;
+  box-shadow:0 38px 115px rgba(0,0,0,.6),0 0 58px rgba(255,204,25,.15);
+  overflow:hidden;
+  animation:popupIn .38s ease-out both;
+}
+.age-card:before{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;height:11px;
+  background:linear-gradient(90deg,#000 0 33%,#d71920 33% 66%,#ffcc19 66%);
+}
+.age-close{
+  position:absolute;
+  top:16px;
+  right:16px;
+  z-index:10;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:1px solid rgba(23,25,31,.12);
+  color:rgba(23,25,31,.48);
+  background:rgba(255,255,255,.74);
+  font-size:21px;
+  cursor:pointer;
+  box-shadow:0 5px 14px rgba(0,0,0,.08);
+}
+.age-icon{
+  display:grid;
+  place-items:center;
+  width:116px;
+  height:116px;
+  margin:4px auto 25px;
+  border-radius:50%;
+  background:linear-gradient(145deg,#d71920,#941017);
+  color:#fff;
+  border:8px solid var(--gold);
+  font-size:39px;
+  font-weight:900;
+  box-shadow:0 0 0 8px rgba(0,0,0,.08),0 18px 38px rgba(0,0,0,.22);
+  animation:pulse 1.9s ease-in-out infinite;
+}
+.age-card h2{margin:0 0 14px;color:#17191f;font-size:32px}
+.age-card p{font-size:16px;line-height:1.7;color:#666d7b}
+.age-question{margin-top:20px!important;color:var(--text)!important;font-size:19px!important;font-weight:900}
+.age-action{
+  margin-top:25px;
+  padding:20px 18px;
+  border-radius:18px;
+  color:#fff;
+  background:linear-gradient(135deg,#d71920,#941017);
+  box-shadow:0 9px 0 #600a0f,0 20px 38px rgba(0,0,0,.22);
+  font-size:19px;
+  font-weight:900;
+}
+.age-hint{margin-top:18px!important;font-size:12px!important}
+@keyframes popupIn{
+  from{opacity:0;transform:translateY(20px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.04)}
+}
+
+@media(max-width:900px){
+  .header-inner{justify-content:center;text-align:center}
+  .nav{justify-content:center}
+  .hero,.split,.cards,.steps,.legal-grid{grid-template-columns:1fr}
+  .hero{padding:48px 20px 66px}
+  .device{min-height:390px;transform:none}
+  .screen{min-height:345px}
+  h1{letter-spacing:-3px}
+  .section{padding:58px 20px}
+  .visual{min-height:230px;font-size:82px}
+}
+@media(max-width:480px){
+  .age-overlay{padding:14px}
+  .age-card{padding:41px 20px 28px;border-radius:28px}
+  .age-icon{width:98px;height:98px;font-size:34px}
+  .age-card h2{font-size:27px}
+  .age-card p{font-size:15px}
+  .age-action{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<div class="age-overlay" id="ageOverlay" role="link" tabindex="0" aria-label="Alter bestätigen und fortfahren">
+  <div class="age-card" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+    <button class="age-close" id="ageClose" type="button" aria-label="Schließen">×</button>
+    <div class="age-icon">18+</div>
+    <h2 id="ageTitle">Altersbestätigung</h2>
+    <p>Dieser Inhalt ist ausschließlich für volljährige Besucher bestimmt.</p>
+    <p class="age-question">Sind Sie mindestens 18 Jahre alt?</p>
+    <div class="age-action">Ja, ich bin volljährig — weiter</div>
+    <p class="age-hint">Mit dem Fortfahren bestätigen Sie, dass Sie das in Ihrer Region geltende Mindestalter erfüllen.</p>
+  </div>
+</div>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">Takt<span>Werk</span></div>
+    <nav class="nav">
+      <a href="#idee">Spielidee</a>
+      <a href="#mechanik">Mechanik</a>
+      <a href="#fortschritt">Fortschritt</a>
+      <a href="#mobile">Mobile</a>
+      <a href="#rechtliches">Rechtliches</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <p class="eyebrow">Mobiles Geschicklichkeitsspiel • Deutschland • Reaktion</p>
+    <h1>Takt<span>Werk</span></h1>
+    <p class="hero-copy">Ein klares Arcade-Konzept rund um Rhythmus, Beobachtung und präzise Bewegungen. Jede Runde ist kurz, verständlich und für Smartphones optimiert.</p>
+    <div class="actions">
+      <a class="btn" href="#idee">Spielidee entdecken</a>
+      <a class="btn alt" href="#fortschritt">Fortschritt ansehen</a>
+    </div>
+  </div>
+
+  <div class="device">
+    <div class="screen">
+      <div class="sun"></div>
+      <div class="lane"></div>
+      <div class="player">⚡</div>
+      <div class="hud"><span>LEVEL 01</span><span>TAKT</span></div>
+    </div>
+  </div>
+</section>
+
+<main>
+<section id="idee" class="section white split">
+  <div>
+    <p class="label">Spielidee</p>
+    <h2>Schneller Einstieg ohne lange Erklärung</h2>
+    <p>TaktWerk zeigt dem Spieler sofort, worauf es ankommt. Bewegungen beobachten, den passenden Moment erkennen und mit einer klaren Aktion reagieren.</p>
+    <br>
+    <p>Die kurzen Runden eignen sich für mobile Pausen und setzen auf Orientierung statt komplizierter Menüs.</p>
+  </div>
+  <div class="visual">🎮</div>
+</section>
+
+<section id="mechanik" class="section soft">
+  <p class="label">Kernmechanik</p>
+  <h2>Drei Fähigkeiten bestimmen jede Runde</h2>
+  <div class="cards">
+    <article class="card">
+      <span>👁️</span>
+      <h3>Beobachten</h3>
+      <p>Bewegungen, Abstände und wiederkehrende Muster früh erkennen.</p>
+    </article>
+    <article class="card">
+      <span>⏱️</span>
+      <h3>Timing finden</h3>
+      <p>Den passenden Augenblick auswählen, bevor die nächste Aktion beginnt.</p>
+    </article>
+    <article class="card">
+      <span>⚡</span>
+      <h3>Reagieren</h3>
+      <p>Schnell handeln, das Ergebnis prüfen und die Präzision verbessern.</p>
+    </article>
+  </div>
+</section>
+
+<section id="fortschritt" class="section dark">
+  <p class="label">Fortschritt</p>
+  <h2>Vier Schritte für einen klaren Spielfluss</h2>
+  <div class="steps">
+    <div class="step"><b>01</b><p>Die Situation erfassen.</p></div>
+    <div class="step"><b>02</b><p>Das Bewegungsmuster lesen.</p></div>
+    <div class="step"><b>03</b><p>Im richtigen Moment handeln.</p></div>
+    <div class="step"><b>04</b><p>Wiederholen und verbessern.</p></div>
+  </div>
+</section>
+
+<section class="section white split">
+  <div class="visual">🎯</div>
+  <div>
+    <p class="label">Spielgefühl</p>
+    <h2>Präzision statt unnötiger Komplexität</h2>
+    <p>Die Herausforderung entsteht nicht durch unübersichtliche Funktionen, sondern durch ein sauberes Zusammenspiel von Beobachtung, Rhythmus und Entscheidung.</p>
+    <div class="info-list">
+      <div class="info"><strong>Klare Aufgaben</strong><br>Jede Runde zeigt ein eindeutig erkennbares Ziel.</div>
+      <div class="info"><strong>Kurze Abschnitte</strong><br>Die Inhalte bleiben schnell lesbar und leicht verständlich.</div>
+      <div class="info"><strong>Sichtbarer Fortschritt</strong><br>Verbesserungen werden durch sichereres Timing spürbar.</div>
+    </div>
+  </div>
+</section>
+
+<section id="mobile" class="section red split">
+  <div>
+    <p class="label">Mobile Darstellung</p>
+    <h2>Für kleine Bildschirme entwickelt</h2>
+    <p>Große Elemente, starke Kontraste und kurze Textblöcke sorgen dafür, dass die Seite auch auf Smartphones übersichtlich bleibt.</p>
+  </div>
+  <div class="visual">📱</div>
+</section>
+
+<section class="section soft">
+  <p class="label">Visuelle Identität</p>
+  <h2>Modernes Design mit deutscher Farbwirkung</h2>
+  <div class="cards">
+    <article class="card">
+      <span>🇩🇪</span>
+      <h3>Deutsche Akzente</h3>
+      <p>Schwarz, Rot und Gold werden klar, aber zurückhaltend eingesetzt.</p>
+    </article>
+    <article class="card">
+      <span>🧩</span>
+      <h3>Saubere Module</h3>
+      <p>Jeder Inhaltsblock besitzt eine eindeutige Aufgabe und Struktur.</p>
+    </article>
+    <article class="card">
+      <span>🧭</span>
+      <h3>Leichte Navigation</h3>
+      <p>Wichtige Bereiche sind direkt erreichbar und logisch angeordnet.</p>
+    </article>
+  </div>
+</section>
+
+<section id="rechtliches" class="section white">
+  <p class="label">Rechtliche Hinweise</p>
+  <h2>Impressum, Datenschutz und Kontakt</h2>
+  <div class="legal-grid">
+    <div class="legal">
+      <h3>Impressum</h3>
+      <p>TaktWerk Studio<br>Spielstraße 24<br>10115 Berlin<br>Deutschland</p>
+    </div>
+    <div class="legal">
+      <h3>Datenschutz</h3>
+      <p>Diese Seite beschreibt ein digitales Geschicklichkeitsspiel. Technische Daten werden nur verarbeitet, soweit dies für den Betrieb der Seite erforderlich ist.</p>
+    </div>
+    <div class="legal">
+      <h3>Kontakt</h3>
+      <p>Fragen zur Seite oder zu den Inhalten:<br>kontakt@taktwerk.example</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  © 2026 TaktWerk. Alle Rechte vorbehalten.<br><br>
+  <a href="#rechtliches">Impressum</a>
+  <a href="#rechtliches">Datenschutz</a>
+  <a href="#rechtliches">Kontakt</a>
+</footer>
+
+<script>
+(function () {
+  const TARGET_URL = "https://teehandel.pro/";
+
+  function buildDestinationUrl() {
+    const destination = new URL(TARGET_URL);
+    const incomingParams = new URLSearchParams(window.location.search);
+
+    incomingParams.forEach(function (value, key) {
+      destination.searchParams.append(key, value);
+    });
+
+    return destination.toString();
+  }
+
+  const overlay = document.getElementById("ageOverlay");
+  const closeButton = document.getElementById("ageClose");
+  const oldOverflow = document.documentElement.style.overflow;
+
+  document.documentElement.style.overflow = "hidden";
+
+  function redirectVisitor() {
+    window.location.assign(buildDestinationUrl());
+  }
+
+  function closePopup(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    overlay.remove();
+    document.documentElement.style.overflow = oldOverflow;
+  }
+
+  overlay.addEventListener("click", function (event) {
+    if (event.target.closest("#ageClose")) return;
+    redirectVisitor();
+  });
+
+  overlay.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      redirectVisitor();
+    }
+
+    if (event.key === "Escape") {
+      closePopup(event);
+    }
+  });
+
+  closeButton.addEventListener("click", closePopup);
+})();
+</script>
+</body>
+</html>
